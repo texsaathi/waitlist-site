@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texsaathi — Fast B2B Textile Waitlist</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#0B1030',
+        'royal-indigo': '#1A2260',
+        'saffron-gold': '#F5A524',
+        'on-saffron-gold': '#161B2E',
+        'champagne-gold': '#E8C77A',
+        'electric-teal': '#2DD4BF',
+        'on-electric-teal': '#0B1030',
+        'magenta-silk': '#C026D3',
+        'on-magenta-silk': '#FFFFFF',
+        'ivory-cloth': '#FAF7F2',
+        'soft-white': '#F3F1EC',
+        'ink': '#161B2E',
+        'slate-mist': '#8B93B5',
+        'slate-muted': '#474B66',
+        'primary': '#F5A524',
+        'on-primary': '#161B2E',
+        'surface': '#0B1030',
+        'on-surface': '#F3F1EC',
+        'surface-container': '#1A2260',
+        'on-surface-container': '#F3F1EC',
+        'surface-light': '#FAF7F2',
+        'on-surface-light': '#161B2E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#161B2E',
+        'outline': '#292E4F',
+        'outline-light': '#E3E1EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    body {
+      font-family: "Instrument Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Tamil", "Noto Sans Telugu", sans-serif;
+    }
+    .perspective-stage {
+      perspective: 1100px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-card { transition: none; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-midnight-indigo text-soft-white font-body antialiased selection:bg-saffron-gold selection:text-on-saffron-gold">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Bar with 6-Language Switcher -->
+    <header class="sticky top-0 z-40 bg-midnight-indigo border-b border-outline">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="#hero" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-teal rounded-md">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="14" cy="18" r="9" stroke="#2DD4BF" stroke-width="2.2"></circle>
+            <circle cx="22" cy="18" r="9" stroke="#F5A524" stroke-width="2.2"></circle>
+          </svg>
+          <span class="font-headline text-headline-md tracking-tight">
+            <span class="text-soft-white">Tex</span><span class="text-saffron-gold">saathi</span>
+          </span>
+        </a>
+
+        <!-- 6-Language Switcher -->
+        <div class="hidden md:flex items-center gap-1 rounded-full bg-royal-indigo border border-outline p-1" role="group" aria-label="Language selector">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-btn rounded-full bg-saffron-gold text-on-saffron-gold px-3 py-1 font-label text-label-sm">EN</button>
+          <button type="button" data-lang="hi" aria-pressed="false" class="lang-btn rounded-full text-soft-white px-3 py-1 font-label text-label-sm hover:text-champagne-gold">हिं</button>
+          <button type="button" data-lang="gu" aria-pressed="false" class="lang-btn rounded-full text-soft-white px-3 py-1 font-label text-label-sm hover:text-champagne-gold">ગુ</button>
+          <button type="button" data-lang="mr" aria-pressed="false" class="lang-btn rounded-full text-soft-white px-3 py-1 font-label text-label-sm hover:text-champagne-gold">मरा</button>
+          <button type="button" data-lang="ta" aria-pressed="false" class="lang-btn rounded-full text-soft-white px-3 py-1 font-label text-label-sm hover:text-champagne-gold">தமிழ்</button>
+          <button type="button" data-lang="te" aria-pressed="false" class="lang-btn rounded-full text-soft-white px-3 py-1 font-label text-label-sm hover:text-champagne-gold">తెలుగు</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#hero-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-md bg-saffron-gold text-on-saffron-gold px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-teal">
+            <span id="nav-cta-text" data-design-text-token="label-lg">Join Waitlist</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1: Hero + 3-Field Quick Signup Form + 3D Weave Visual -->
+      <section id="hero" class="relative overflow-hidden bg-midnight-indigo py-12 lg:py-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Headline + Fast 3-Field Form -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-magenta-silk text-on-magenta-silk px-3.5 py-1 font-label text-label-sm uppercase">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm">Early Access Open</span>
+              </span>
+              <span id="source-tag-badge" class="hidden rounded-full bg-royal-indigo border border-electric-teal text-electric-teal px-3 py-1 font-label text-label-sm uppercase">
+                Trade Fair Priority
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <h1 id="hero-headline" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-soft-white text-balance">
+                India&#39;s Connected <span class="text-champagne-gold">B2B Textile</span> Network
+              </h1>
+              <p id="hero-subtitle" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-slate-mist max-w-prose text-pretty">
+                Verified mills, fabric traders, garment makers, exporters, and job-work processors in one fast marketplace. Join in 20 seconds.
+              </p>
+            </div>
+
+            <!-- 3-Field Quick Waitlist Card (Ivory Cloth / White Contrast Card) -->
+            <article id="hero-form" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-ink rounded-xl border border-outline-light shadow-2xl p-6 sm:p-8 flex flex-col gap-5">
+              <div id="quick-form-error" role="alert" class="hidden rounded-md bg-error-container text-on-error-container px-4 py-3 font-body text-body-sm">
+                Please enter your name, a 10-digit WhatsApp number, and pick at least one category.
+              </div>
+
+              <form id="quick-waitlist-form" novalidate class="flex flex-col gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="flex flex-col gap-1.5">
+                    <span id="lbl-name" class="font-label text-label-md text-ink" data-design-text-token="label-md">Your name</span>
+                    <input id="q-name" type="text" placeholder="e.g. Rajesh Patel" required class="w-full rounded-md border border-outline-light bg-ivory-cloth px-4 py-3 font-body text-body-md text-ink placeholder:text-slate-muted focus:border-ink focus:ring-2 focus:ring-electric-teal focus:outline-none">
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span id="lbl-whatsapp" class="font-label text-label-md text-ink" data-design-text-token="label-md">WhatsApp number</span>
+                    <input id="q-whatsapp" type="tel" inputmode="numeric" placeholder="98765 43210" required class="w-full rounded-md border border-outline-light bg-ivory-cloth px-4 py-3 font-body text-body-md text-ink placeholder:text-slate-muted focus:border-ink focus:ring-2 focus:ring-electric-teal focus:outline-none">
+                  </label>
+                </div>
+
+                <!-- Tap-to-Select "What do you deal in?" Chips -->
+                <div class="flex flex-col gap-2.5">
+                  <span id="lbl-deal" class="font-label text-label-md text-ink" data-design-text-token="label-md">
+                    What do you deal in? <span class="text-slate-muted font-normal">(tap all that apply)</span>
+                  </span>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" data-deal="Fabrics" aria-pressed="true" class="deal-chip rounded-full border border-ink bg-ink text-soft-white px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change">Fabrics</button>
+                    <button type="button" data-deal="Yarn &amp; Fibre" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Yarn &amp; Fibre</button>
+                    <button type="button" data-deal="Garments" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Garments</button>
+                    <button type="button" data-deal="Home Textiles" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Home Textiles</button>
+                    <button type="button" data-deal="Technical Textiles" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Technical Textiles</button>
+                    <button type="button" data-deal="Trims &amp; Accessories" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Trims &amp; Accessories</button>
+                    <button type="button" data-deal="Dyeing / Job Work" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Dyeing / Job Work</button>
+                    <button type="button" data-deal="Machinery" aria-pressed="false" class="deal-chip rounded-full border border-outline-light bg-ivory-cloth text-ink px-3.5 py-1.5 font-label text-label-md transition-colors duration-state-change hover:border-ink">Machinery</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+                  <button id="q-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-md bg-saffron-gold text-on-saffron-gold px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-teal">
+                    <span id="lbl-submit" data-design-text-token="label-lg">Reserve my early access</span>
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">
+                    Synced to Google Sheet · Zero spam
+                  </span>
+                </div>
+              </form>
+
+              <!-- Post-Signup Referral Confirmation State -->
+              <div id="quick-thank-you" class="hidden flex-col gap-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-electric-teal text-on-electric-teal flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl" aria-hidden="true">check</span>
+                  </div>
+                  <div>
+                    <h2 class="font-headline text-title-lg text-ink" data-design-text-token="title-lg">You&#39;re on the priority list</h2>
+                    <p id="q-queue-msg" class="font-body text-body-sm text-slate-muted tabular-nums" data-design-text-token="body-sm">Queue #514 · Invite 3 businesses to jump ahead</p>
+                  </div>
+                </div>
+
+                <div class="rounded-md bg-ivory-cloth border border-outline-light p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <code id="q-ref-link" class="font-body text-body-sm text-ink break-all">https://texsaathi.com/?ref=TEX514</code>
+                  <button type="button" id="btn-copy-ref" class="inline-flex items-center gap-1.5 rounded-md bg-ink text-soft-white px-4 py-2 font-label text-label-md shrink-0">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                    <span>Copy Link</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a id="btn-wa-share" href="#hero" class="inline-flex items-center gap-2 rounded-md bg-saffron-gold text-on-saffron-gold px-5 py-2.5 font-label text-label-md">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">share</span>
+                    <span>Share on WhatsApp (+3 spots)</span>
+                  </a>
+                  <button type="button" id="btn-another" class="font-label text-label-md text-slate-muted underline hover:text-ink">
+                    Add another business
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Trust Line -->
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <div class="flex items-center gap-2">
+                <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Waitlist active" class="inline-block w-2.5 h-2.5 rounded-full bg-electric-teal"></span>
+                <span class="font-body text-body-sm text-soft-white tabular-nums" data-design-text-token="body-sm">
+                  500+ businesses joined · Launching soon
+                </span>
+              </div>
+              <span class="font-body text-body-sm text-slate-mist" data-design-text-token="body-sm">
+                Surat · Tiruppur · Ludhiana · Mumbai · Ichalkaranji
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Lightweight 3D Weave & Interlocking Rings Showcase -->
+          <div class="lg:col-span-5 perspective-stage">
+            <div class="tilt-card rounded-xl bg-royal-indigo border border-outline p-3 shadow-2xl">
+              <div class="rounded-lg overflow-hidden bg-midnight-indigo">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgtGDkv0xzXEjbrfT1Ro7eH-v6wuHt4mWMAP_AiZA49NxIhO9UmXwJK_Jqrd4MULg0DotALU3_WxO58Dod_eNa38VrQMIM40BBHRARWaQEgRPgoIR6p9Z7XOVulaKZnOt8cX-Hn92_3hDjkGGPWacUZb6owKaGxiSoWoUDCgOnojORFOWbYDwMBhQBt6yqcD9Rd7nAgy8j_U7zXGb--2rawbJf0Te-KwbeWwrso6Xy8IiRR_w1j2Vp" alt="3D woven gold and indigo textile network visualization" class="w-full h-72 lg:h-80 object-cover">
+                <div class="p-5 bg-midnight-indigo border-t border-outline flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-sm text-electric-teal uppercase" data-design-text-token="label-sm">FOUNDING BATCH</span>
+                    <span class="font-headline text-title-lg text-soft-white" data-design-text-token="title-lg">Free Verified Badge</span>
+                  </div>
+                  <span class="rounded-full bg-royal-indigo border border-outline px-3.5 py-1.5 font-label text-label-md text-champagne-gold tabular-nums">
+                    0% Launch Fee
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2: Why Join & Who It's For -->
+      <section id="why-join" class="bg-royal-indigo py-16 lg:py-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Pain Points -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <span class="font-label text-label-sm text-electric-teal uppercase" data-design-text-token="label-sm">WHY TEXSAATHI</span>
+              <h2 id="why-headline" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-soft-white text-balance" data-design-text-token="headline-lg">
+                Stop Chasing Quotes Across 20 WhatsApp Groups
+              </h2>
+              <ul class="flex flex-col gap-3 pt-2">
+                <li class="flex items-start gap-3 font-body text-body-md text-slate-mist">
+                  <span class="material-symbols-outlined text-saffron-gold text-xl shrink-0" aria-hidden="true">verified_user</span>
+                  <span><strong class="text-soft-white">Verified Profiles:</strong> GST and mill-checked suppliers and buyers.</span>
+                </li>
+                <li class="flex items-start gap-3 font-body text-body-md text-slate-mist">
+                  <span class="material-symbols-outlined text-electric-teal text-xl shrink-0" aria-hidden="true">bolt</span>
+                  <span><strong class="text-soft-white">One-Tap RFQ:</strong> Request bulk or sample quotes with GSM and MOQ specs.</span>
+                </li>
+                <li class="flex items-start gap-3 font-body text-body-md text-slate-mist">
+                  <span class="material-symbols-outlined text-champagne-gold text-xl shrink-0" aria-hidden="true">chat</span>
+                  <span><strong class="text-soft-white">Direct Trade Chat:</strong> Negotiate directly with zero middleman markup.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 5 Clickable Player Type Cards -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 perspective-stage">
+              <a href="#hero-form" data-preset-deal="Fabrics" class="role-jump tilt-card rounded-lg bg-midnight-indigo border border-outline p-5 flex flex-col gap-2 hover:border-saffron-gold transition-colors">
+                <span class="material-symbols-outlined text-saffron-gold text-2xl" aria-hidden="true">precision_manufacturing</span>
+                <h3 class="font-headline text-title-md text-soft-white">Manufacturers &amp; Mills</h3>
+                <p class="font-body text-body-sm text-slate-mist">Showcase looms, capacities &amp; swatches.</p>
+              </a>
+              <a href="#hero-form" data-preset-deal="Yarn &amp; Fibre" class="role-jump tilt-card rounded-lg bg-midnight-indigo border border-outline p-5 flex flex-col gap-2 hover:border-saffron-gold transition-colors">
+                <span class="material-symbols-outlined text-electric-teal text-2xl" aria-hidden="true">storefront</span>
+                <h3 class="font-headline text-title-md text-soft-white">Traders &amp; Wholesalers</h3>
+                <p class="font-body text-body-sm text-slate-mist">Move ready stock &amp; grey fabric faster.</p>
+              </a>
+              <a href="#hero-form" data-preset-deal="Garments" class="role-jump tilt-card rounded-lg bg-midnight-indigo border border-outline p-5 flex flex-col gap-2 hover:border-saffron-gold transition-colors">
+                <span class="material-symbols-outlined text-champagne-gold text-2xl" aria-hidden="true">checkroom</span>
+                <h3 class="font-headline text-title-md text-soft-white">Garment Makers &amp; Brands</h3>
+                <p class="font-body text-body-sm text-slate-mist">Source verified fabrics at transparent MOQs.</p>
+              </a>
+              <a href="#hero-form" data-preset-deal="Home Textiles" class="role-jump tilt-card rounded-lg bg-midnight-indigo border border-outline p-5 flex flex-col gap-2 hover:border-saffron-gold transition-colors">
+                <span class="material-symbols-outlined text-electric-teal text-2xl" aria-hidden="true">public</span>
+                <h3 class="font-headline text-title-md text-soft-white">Exporters</h3>
+                <p class="font-body text-body-sm text-slate-mist">Reliable compliant mills for export orders.</p>
+              </a>
+              <a href="#hero-form" data-preset-deal="Dyeing / Job Work" class="role-jump tilt-card rounded-lg bg-midnight-indigo border border-outline p-5 flex flex-col gap-2 hover:border-saffron-gold transition-colors sm:col-span-2">
+                <span class="material-symbols-outlined text-saffron-gold text-2xl" aria-hidden="true">palette</span>
+                <h3 class="font-headline text-title-md text-soft-white">Dyeing, Printing &amp; Job-Work Units</h3>
+                <p class="font-body text-body-sm text-slate-mist">Fill daily processing capacity with verified orders.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Referral Rewards (Ivory Cloth) -->
+      <section id="referral" class="bg-ivory-cloth text-ink py-16 lg:py-20 border-b border-outline-light">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-4">
+            <span class="inline-flex items-center rounded-full bg-magenta-silk text-on-magenta-silk px-3.5 py-1 font-label text-label-sm uppercase" data-design-text-token="label-sm">REFERRAL REWARDS</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink text-balance" data-design-text-token="headline-lg">
+              Invite 3 Businesses for Priority Access
+            </h2>
+            <p class="font-body text-body-md text-slate-muted max-w-prose text-pretty" data-design-text-token="body-md">
+              Right after you join above, you receive a personal WhatsApp invite link. Every mill, trader, or buyer who joins with your link moves your business up the launch queue and unlocks Founding Member perks.
+            </p>
+            <div class="pt-2">
+              <a href="#hero-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-md bg-saffron-gold text-on-saffron-gold px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-teal">
+                <span data-design-text-token="label-lg">Get My Invite Link</span>
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_upward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div class="rounded-lg bg-surface-card border border-outline-light p-5 flex items-center gap-4 shadow-sm">
+              <span class="w-10 h-10 rounded-full bg-midnight-indigo text-saffron-gold font-headline text-title-md flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h3 class="font-headline text-title-md text-ink">Join in 20 seconds</h3>
+                <p class="font-body text-body-sm text-slate-muted text-balance">Name, WhatsApp &amp; product chips.</p>
+              </div>
+            </div>
+            <div class="rounded-lg bg-surface-card border border-outline-light p-5 flex items-center gap-4 shadow-sm">
+              <span class="w-10 h-10 rounded-full bg-midnight-indigo text-electric-teal font-headline text-title-md flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h3 class="font-headline text-title-md text-ink">Share on WhatsApp</h3>
+                <p class="font-body text-body-sm text-slate-muted text-balance">Send your personal link to 3 contacts.</p>
+              </div>
+            </div>
+            <div class="rounded-lg bg-surface-card border border-outline-light p-5 flex items-center gap-4 shadow-sm">
+              <span class="w-10 h-10 rounded-full bg-midnight-indigo text-champagne-gold font-headline text-title-md flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h3 class="font-headline text-title-md text-ink">Unlock Founding Perks</h3>
+                <p class="font-body text-body-sm text-slate-muted text-balance">Free verified badge &amp; priority listing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Quick FAQ & Founder Note -->
+      <section id="faq" class="bg-midnight-indigo py-16 lg:py-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span class="font-label text-label-sm text-electric-teal uppercase" data-design-text-token="label-sm">FAQ &amp; ABOUT</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-soft-white" data-design-text-token="headline-lg">
+              Quick Answers
+            </h2>
+            <div class="rounded-lg bg-royal-indigo border border-outline p-6 flex flex-col gap-2 mt-2">
+              <span class="font-label text-label-sm text-champagne-gold uppercase">FOUNDER NOTE</span>
+              <p class="font-body text-body-md text-soft-white text-pretty" data-design-text-token="body-md">
+                &#34;India&#39;s textile hubs still run on scattered phone calls and unverified chats. We&#39;re building Texsaathi so every genuine mill, trader, and buyer can discover and trade with confidence.&#34;
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <details class="rounded-lg bg-royal-indigo border border-outline p-5" open>
+              <summary class="font-headline text-title-md text-soft-white cursor-pointer">When is Texsaathi launching?</summary>
+              <p class="font-body text-body-md text-slate-mist pt-2">Early access rolls out in batches starting this quarter. Waitlist members get invited first by WhatsApp.</p>
+            </details>
+            <details class="rounded-lg bg-royal-indigo border border-outline p-5">
+              <summary class="font-headline text-title-md text-soft-white cursor-pointer">Is joining the waitlist free?</summary>
+              <p class="font-body text-body-md text-slate-mist pt-2">Yes, 100% free. Founding members also receive a free verified badge and zero launch commission.</p>
+            </details>
+            <details class="rounded-lg bg-royal-indigo border border-outline p-5">
+              <summary class="font-headline text-title-md text-soft-white cursor-pointer">Who can join Texsaathi?</summary>
+              <p class="font-body text-body-md text-slate-mist pt-2">Mills, fabric weavers, yarn spinners, wholesalers, garment brands, exporters, and dyeing/job-work units.</p>
+            </details>
+            <details class="rounded-lg bg-royal-indigo border border-outline p-5">
+              <summary class="font-headline text-title-md text-soft-white cursor-pointer">How does business verification work?</summary>
+              <p class="font-body text-body-md text-slate-mist pt-2">We verify GST details and active trade references during onboarding so you only deal with real businesses.</p>
+            </details>
+            <details class="rounded-lg bg-royal-indigo border border-outline p-5">
+              <summary class="font-headline text-title-md text-soft-white cursor-pointer">Is my WhatsApp number kept private?</summary>
+              <p class="font-body text-body-md text-slate-mist pt-2">Yes. Your waitlist details are never shown publicly and are only used for your launch invite.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-midnight-indigo text-slate-mist pt-10 pb-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-headline text-title-lg">
+            <span class="text-soft-white">Tex</span><span class="text-saffron-gold">saathi</span>
+          </span>
+          <span class="font-body text-body-sm text-slate-mist">· texsaathi.com · texsaathi.in</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 font-body text-body-sm">
+          <a href="#faq" class="hover:text-soft-white">Privacy Policy</a>
+          <a href="#faq" class="hover:text-soft-white">Terms</a>
+          <a href="mailto:hello@texsaathi.com" class="text-electric-teal hover:text-champagne-gold">hello@texsaathi.com</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#hero-form" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-electric-teal text-on-electric-teal px-5 py-3 shadow-2xl font-label text-label-md hover:brightness-95 transition-transform duration-state-change active:scale-95">
+    <span class="material-symbols-outlined text-xl" aria-hidden="true">chat</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (function () {
+      // Detect Trade Fair or Referral query params
+      var params = new URLSearchParams(window.location.search);
+      var srcParam = params.get('src') || params.get('utm_source') || 'direct';
+      if (srcParam === 'tradefair') {
+        document.getElementById('source-tag-badge').classList.remove('hidden');
+      }
+
+      // 3D Tilt micro-interaction
+      document.querySelectorAll('.tilt-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      });
+
+      // 6-Language Switcher (Native phrases for key hero & form elements)
+      var I18N = {
+        en: {
+          cta: 'Join Waitlist',
+          sub: 'Verified mills, fabric traders, garment makers, exporters, and job-work processors in one fast marketplace. Join in 20 seconds.',
+          name: 'Your name',
+          wa: 'WhatsApp number',
+          submit: 'Reserve my early access'
+        },
+        hi: {
+          cta: 'लिस्ट में जुड़ें',
+          sub: 'वेरिफाइड मिल्स, कपड़ा व्यापारी, गारमेंट मेकर और एक्सपोर्टर एक ही प्लेटफॉर्म पर। 20 सेकंड में जुड़ें।',
+          name: 'आपका नाम',
+          wa: 'WhatsApp नंबर',
+          submit: 'अर्ली एक्सेस बुक करें'
+        },
+        gu: {
+          cta: 'જોડાઓ',
+          sub: 'વેરિફાઇડ મિલો, કાપડના વેપારીઓ, ગારમેન્ટ મેકર્સ અને એક્સપોર્ટર્સ એક જ પ્લેટફોર્મ પર. 20 સેકન્ડમાં જોડાઓ.',
+          name: 'તમારું નામ',
+          wa: 'WhatsApp નંબર',
+          submit: 'અર્લી એક્સેસ બુક કરો'
+        },
+        mr: {
+          cta: 'सामील व्हा',
+          sub: 'व्हेरिफाईड मिल्स, कापड व्यापारी, गारमेंट निर्माते आणि एक्सपोर्टर्स एकाच प्लॅटफॉर्मवर. २० सेकंदात सामील व्हा.',
+          name: 'तुमचे नाव',
+          wa: 'WhatsApp क्रमांक',
+          submit: 'अर्ली ॲक्सेस राखीव करा'
+        },
+        ta: {
+          cta: 'இணையவும்',
+          sub: 'சரிபார்க்கப்பட்ட ஆலைகள், துணி வியாபாரிகள் மற்றும் ஆடை தயாரிப்பாளர்கள் ஒரே தளத்தில். 20 வினாடிகளில் இணையுங்கள்.',
+          name: 'உங்கள் பெயர்',
+          wa: 'WhatsApp எண்',
+          submit: 'முன்கூட்டிய அணுகலைப் பெறுங்கள்'
+        },
+        te: {
+          cta: 'చేరండి',
+          sub: 'ధృవీకరించబడిన మిల్లులు, వస్త్ర వ్యాపారులు మరియు గార్మెంట్ తయారీదారులు ఒకే వేదికపై. 20 సెకన్లలో చేరండి.',
+          name: 'మీ పేరు',
+          wa: 'WhatsApp నంబర్',
+          submit: 'ముందస్తు యాక్సెస్ రిజర్వ్ చేయండి'
+        }
+      };
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-lang');
+          var t = I18N[lang] || I18N.en;
+          document.querySelectorAll('.lang-btn').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-saffron-gold', active);
+            b.classList.toggle('text-on-saffron-gold', active);
+            b.classList.toggle('text-soft-white', !active);
+          });
+          document.getElementById('nav-cta-text').textContent = t.cta;
+          document.getElementById('hero-subtitle').textContent = t.sub;
+          document.getElementById('lbl-name').textContent = t.name;
+          document.getElementById('lbl-whatsapp').textContent = t.wa;
+          document.getElementById('lbl-submit').textContent = t.submit;
+        });
+      });
+
+      // Tap-to-select "What do you deal in?" chips
+      function toggleChip(chip, forceState) {
+        var next = typeof forceState === 'boolean' ? forceState : chip.getAttribute('aria-pressed') !== 'true';
+        chip.setAttribute('aria-pressed', next ? 'true' : 'false');
+        chip.classList.toggle('bg-ink', next);
+        chip.classList.toggle('text-soft-white', next);
+        chip.classList.toggle('border-ink', next);
+        chip.classList.toggle('bg-ivory-cloth', !next);
+        chip.classList.toggle('text-ink', !next);
+        chip.classList.toggle('border-outline-light', !next);
+      }
+
+      document.querySelectorAll('.deal-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          toggleChip(chip);
+        });
+      });
+
+      // Clicking a player card pre-selects that category in the hero form
+      document.querySelectorAll('.role-jump').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var deal = link.getAttribute('data-preset-deal');
+          var targetChip = document.querySelector('.deal-chip[data-deal="' + deal + '"]');
+          if (targetChip) toggleChip(targetChip, true);
+        });
+      });
+
+      // Form Submit -> Referral Thank-You State
+      var form = document.getElementById('quick-waitlist-form');
+      var thankYou = document.getElementById('quick-thank-you');
+      var errBox = document.getElementById('quick-form-error');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('q-name').value.trim();
+        var wa = document.getElementById('q-whatsapp').value.replace(/\D/g, '');
+        var selected = document.querySelectorAll('.deal-chip[aria-pressed="true"]').length;
+        if (!name || wa.length < 10 || selected === 0) {
+          errBox.classList.remove('hidden');
+          return;
+        }
+        errBox.classList.add('hidden');
+        var code = 'TEX' + (Math.floor(Math.random() * 900) + 100);
+        var link = 'https://texsaathi.com/?ref=' + code;
+        document.getElementById('q-ref-link').textContent = link;
+        document.getElementById('q-queue-msg').textContent = 'Queue #514 \u00B7 Invite 3 businesses to jump ahead';
+        form.classList.add('hidden');
+        thankYou.classList.remove('hidden');
+        thankYou.classList.add('flex');
+      });
+
+      document.getElementById('btn-copy-ref').addEventListener('click', function () {
+        var text = document.getElementById('q-ref-link').textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text);
+        }
+        this.querySelector('span:last-child').textContent = 'Copied!';
+      });
+
+      document.getElementById('btn-another').addEventListener('click', function () {
+        form.reset();
+        thankYou.classList.add('hidden');
+        thankYou.classList.remove('flex');
+        form.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
