@@ -1,7 +1,8 @@
 # Texsaathi waitlist (Next.js)
 
 Next.js 14 (App Router) + TypeScript + Tailwind. The hero's right side is a real-time 3D scene
-(react-three-fiber): a rippling woven fabric plus two linked rings that follow the mouse.
+(react-three-fiber): a glowing trade-network globe with gold city nodes and routes, encircled by
+gold and teal fabric ribbons and orbiting rolls of fabric. It tilts with the mouse or finger.
 
 ## Run
 ```bash

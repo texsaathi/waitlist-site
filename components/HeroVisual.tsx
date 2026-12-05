@@ -7,8 +7,9 @@ function Fallback() {
   return (
     <div className="absolute inset-0 grid place-items-center">
       <svg width="120" height="120" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <circle cx="14" cy="18" r="9" stroke="#4452C4" strokeWidth="2.4" />
-        <circle cx="22" cy="18" r="9" stroke="#F5A524" strokeWidth="2.4" />
+        <circle cx="18" cy="18" r="11" stroke="#2DD4BF" strokeWidth="1.6" />
+        <ellipse cx="18" cy="18" rx="5" ry="11" stroke="#2DD4BF" strokeWidth="1.2" />
+        <ellipse cx="18" cy="18" rx="15" ry="5" stroke="#F5A524" strokeWidth="1.6" />
       </svg>
     </div>
   );
@@ -42,9 +43,9 @@ export default function HeroVisual({ className = '' }: { className?: string }) {
   return (
     <div
       ref={ref}
-      className={`relative bg-[radial-gradient(ellipse_at_60%_40%,#2A1A5E_0%,#0B1030_70%)] ${className}`}
+      className={`relative bg-[radial-gradient(ellipse_at_50%_45%,#10285a_0%,#0B1030_72%)] ${className}`}
       role="img"
-      aria-label="3D woven gold and indigo fabric with two interlocking rings"
+      aria-label="3D glowing globe network encircled by gold and teal fabric ribbons and rolls of fabric"
     >
       <Boundary>
         <HeroScene active={active} />

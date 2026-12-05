@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-6 font-body text-body-sm">
           <a href="#faq" className="hover:text-soft-white">Privacy Policy</a>
           <a href="#faq" className="hover:text-soft-white">Terms</a>
-          <a href="mailto:texsaathi@gmail.com" className="text-electric-teal hover:text-champagne-gold">texsaathi@gmail.com</a>
+          <a href="mailto:hello@texsaathi.com" className="text-electric-teal hover:text-champagne-gold">hello@texsaathi.com</a>
         </div>
       </div>
     </footer>
